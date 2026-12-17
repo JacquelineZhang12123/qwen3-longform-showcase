@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="女声主持播报模型长文样片静态展示，支持试听、下载与文稿时间线查看。" />
+  <title>女声主持播报模型 · 长文样片</title>
+  <link rel="stylesheet" href="styles.css?v=20261217-3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">QWEN3</span>
+      <span class="brand-name">女声主持播报模型</span>
+      <span class="brand-meta">英文新闻长文 · 统一音色 · 自然气口</span>
+    </div>
+    <div class="top-actions" aria-label="站点状态">
+      <span class="status-pill">静态展示版</span>
+      <span class="status-pill status-ready">
+        <span class="status-dot" aria-hidden="true"></span>
+        即点即听
+      </span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="page-intro" aria-labelledby="pageTitle">
+      <div class="intro-copy">
+        <p class="kicker">Long-form broadcast showcase</p>
+        <h1 id="pageTitle">长文播报作品</h1>
+        <p>完整新闻、体育综述与短播样片，可试听成品、下载音频并查看对应文稿与时间线。</p>
+      </div>
+      <dl class="overview" id="overview" aria-label="内容概览"></dl>
+    </section>
+
+    <nav class="tabbar" id="primaryTabs" role="tablist" aria-label="展示分区">
+      <button class="tab-button" type="button" role="tab" id="tab-samples" aria-controls="panel-samples" aria-selected="true" data-tab="samples">
+        <span class="tab-index">01</span>
+        <span>作品试听</span>
+      </button>
+      <button class="tab-button" type="button" role="tab" id="tab-voices" aria-controls="panel-voices" aria-selected="false" data-tab="voices" tabindex="-1">
+        <span class="tab-index">02</span>
+        <span>音色参考</span>
+      </button>
+      <button class="tab-button" type="button" role="tab" id="tab-specs" aria-controls="panel-specs" aria-selected="false" data-tab="specs" tabindex="-1">
+        <span class="tab-index">03</span>
+        <span>制作规格</span>
+      </button>
+    </nav>
+
+    <section class="tab-panel" id="panel-samples" role="tabpanel" aria-labelledby="tab-samples">
+      <div class="workspace-grid">
+        <aside class="sample-pane" aria-labelledby="sampleListTitle">
+          <div class="pane-head">
+            <div>
+              <p class="kicker">Selected outputs</p>
+              <h2 id="sampleListTitle">样片列表</h2>
+            </div>
+            <span class="pane-count" id="sampleCount"></span>
+          </div>
+          <div class="sample-list" id="sampleList" role="list"></div>
+        </aside>
+
+        <article class="story-pane" id="storyDetail" aria-live="polite">
+          <header class="story-head">
+            <div class="story-heading">
+              <p class="kicker" id="storyCategory"></p>
+              <h2 id="storyTitle"></h2>
+              <p class="story-subtitle" id="storySubtitle"></p>
+            </div>
+            <div class="story-meta" id="storyMeta"></div>
+          </header>
+
+          <p class="story-summary" id="storySummary"></p>
+
+          <section class="audio-console" aria-labelledby="audioConsoleTitle">
+            <div class="console-head">
+              <div>
+                <p class="kicker">Audio master</p>
+                <h3 id="audioConsoleTitle">音频试听</h3>
+              </div>
+              <span class="version-label" id="activeVersionLabel"></span>
+            </div>
+            <div class="version-switch" id="versionSwitch" role="group" aria-label="音频版本"></div>
+            <audio id="sampleAudio" controls="controls" preload="metadata"></audio>
+            <div class="audio-actions">
+              <a class="download-button" id="downloadLink" href="#" download="download">下载当前音频</a>
+              <span class="version-note" id="versionNote"></span>
+            </div>
+          </section>
+
+          <dl class="stats-grid" id="sampleStats" aria-label="样片参数"></dl>
+
+          <div class="detail-grid">
+            <section class="detail-section" aria-labelledby="transcriptTitle">
+              <div class="section-heading">
+                <div>
+                  <p class="kicker">Transcript</p>
+                  <h3 id="transcriptTitle">播报文稿</h3>
+                </div>
+                <span class="section-meta" id="transcriptMeta"></span>
+              </div>
+              <div class="transcript" id="transcript"></div>
+            </section>
+
+            <section class="detail-section timeline-section" aria-labelledby="timelineTitle">
+              <div class="section-heading">
+                <div>
+                  <p class="kicker">Time map</p>
+                  <h3 id="timelineTitle">分段试听</h3>
+                </div>
+                <span class="section-meta" id="timelineMeta"></span>
+              </div>
+              <div class="timeline-list" id="timeline"></div>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-voices" role="tabpanel" aria-labelledby="tab-voices" hidden="hidden">
+      <div class="section-intro">
+        <div>
+          <p class="kicker">Voice references</p>
+          <h2>音色参考</h2>
+        </div>
+        <p>不同语气与表达速度的主持音色，可直接试听参考样音。</p>
+      </div>
+      <div class="voice-grid" id="voiceGrid"></div>
+    </section>
+
+    <section class="tab-panel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden="hidden">
+      <div class="section-intro">
+        <div>
+          <p class="kicker">Production standard</p>
+          <h2>制作规格</h2>
+        </div>
+        <p>锁定参数、统一音色与自然气口，覆盖从文稿识别到成品导出的完整流程。</p>
+      </div>
+      <dl class="spec-grid" id="specGrid"></dl>
+      <section class="pipeline-section" aria-labelledby="pipelineTitle">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Workflow</p>
+            <h3 id="pipelineTitle">制作链路</h3>
+          </div>
+          <span class="section-meta" id="pipelineVersion"></span>
+        </div>
+        <ol class="pipeline-list" id="pipelineList"></ol>
+      </section>
+      <section class="system-section" aria-labelledby="systemTitle">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">System</p>
+            <h3 id="systemTitle">模型与输出</h3>
+          </div>
+        </div>
+        <dl class="system-grid" id="systemGrid"></dl>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Qwen3 女声主持播报模型</span>
+    <span>静态演示站点 · 无需登录</span>
+  </footer>
+
+  <script src="data.js?v=20261217-3"></script>
+  <script src="app.js?v=20261217-3"></script>
+</body>
+</html>

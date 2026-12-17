@@ -3,6 +3,7 @@
 
   const data = window.LONGFORM_STATIC_DATA;
   const $ = (selector) => document.querySelector(selector);
+  const XHTML_NS = "http://www.w3.org/1999/xhtml";
 
   if (!data) {
     document.body.textContent = "静态数据未载入。";
@@ -44,7 +45,9 @@
   };
 
   function node(tag, className, text) {
-    const element = document.createElement(tag);
+    const element = document.documentElement.namespaceURI === XHTML_NS
+      ? document.createElementNS(XHTML_NS, tag)
+      : document.createElement(tag);
     if (className) element.className = className;
     if (text !== undefined && text !== null) element.textContent = String(text);
     return element;
@@ -308,7 +311,9 @@
         head.append(identity, node("span", "voice-duration", `${formatDecimal(voice.duration_seconds, 1)} 秒`));
 
         const description = node("p", "voice-description", voice.description);
-        const audio = document.createElement("audio");
+        const audio = document.documentElement.namespaceURI === XHTML_NS
+          ? document.createElementNS(XHTML_NS, "audio")
+          : document.createElement("audio");
         audio.controls = true;
         audio.preload = "none";
         audio.src = voice.audio;
