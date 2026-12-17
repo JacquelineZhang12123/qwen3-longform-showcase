@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-17",
+  "site_dir": "public/qwen3-longform",
+  "samples": 4,
+  "voices": 5,
+  "audio_files": 12,
+  "audio_bytes": 51341525,
+  "files": [
+    {
+      "path": "audio/voice-e.mp3",
+      "bytes": 273453,
+      "sha256": "361d06f172fa4ddfce2f66d65367f4f21dcb9ce621f9ae5fba924fa4ae7c9131"
+    },
+    {
+      "path": "audio/voice-f.mp3",
+      "bytes": 326829,
+      "sha256": "c4ceb8171944427f1aa4ca8fccaeb43e93439a2dc600347e5eb9949c99450efc"
+    },
+    {
+      "path": "audio/voice-d.mp3",
+      "bytes": 488877,
+      "sha256": "470d66c2d3f92a608789b4b82f653ec23126a8ec2035cdd7bb304f92a3e2ac9c"
+    },
+    {
+      "path": "audio/voice-c.mp3",
+      "bytes": 368685,
+      "sha256": "8587974ba2262fce6cf0b84294987608ac6a7d6080b6fb40b2870da0d240b1b0"
+    },
+    {
+      "path": "audio/voice-b.mp3",
+      "bytes": 388653,
+      "sha256": "3868ed1bba08378e80857cd7a428071431565d2edb4aee9ba3df44972cab701d"
+    },
+    {
+      "path": "audio/beijing-fcc-raw.mp3",
+      "bytes": 10701164,
+      "sha256": "b46880b91f46b719a580d6045fabd97a3d8d5126dff990fb833ecdeb5d16a957"
+    },
+    {
+      "path": "audio/beijing-fcc-done.mp3",
+      "bytes": 10701164,
+      "sha256": "6e0c1405c15bd8f0315d0a94bf7422bcbc1a07598b3d6442678b52ea32c46aa5"
+    },
+    {
+      "path": "audio/youth-games-raw.mp3",
+      "bytes": 12128684,
+      "sha256": "bc7f5973dd7cd1c207c258eefd15baad351577f97490dfe62b773497683038e3"
+    },
+    {
+      "path": "audio/youth-games-done.mp3",
+      "bytes": 12128684,
+      "sha256": "c5da937be4dd03af06ceebaf126e3c7c591e5af6f520551d8eb721a0a3e7a694"
+    },
+    {
+      "path": "audio/fulham-josh-king-raw.mp3",
+      "bytes": 2713964,
+      "sha256": "b0bd2466c8ee2f6ccf92814b5ced9eb322c6a2a1eba29d52ded0c3fd52ce7b92"
+    },
+    {
+      "path": "audio/nations-league-raw.mp3",
+      "bytes": 560684,
+      "sha256": "dd692699cb81fbf2ef2b868c412f775e20cea61aa2d5c204128235ca0c8e6c78"
+    },
+    {
+      "path": "audio/nations-league-done.mp3",
+      "bytes": 560684,
+      "sha256": "4f1f175cc3cd5e4a7435ea348cc95d52e19981fb3308f588b2a987e989915f0e"
+    }
+  ]
+}
